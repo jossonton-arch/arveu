@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARVEU · Perfumería Perú</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="movimiento.css">
+  <link rel="preload" href="sky.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="khamrah.css">
+  <link rel="stylesheet" href="coleccion.css">
+  <script defer src="khamrah.js"></script>
+  <script defer src="movimiento.js"></script>
+  <script defer src="visor.js"></script>
+  <script defer src="perfiles.js"></script>
+  <script defer src="tienda.js?v=20261221"></script>
+  <style>
+    .art .marco img, #detalle.foto .marco img, .hero-foto img,
+    .hero-product-in img, .h-card img, .window-frame img {
+      image-rendering:auto;
+      filter:url(#velmont-nitidez);
+    }
+
+    .arveu-footer {
+      padding: clamp(32px, 4vw, 52px) 16px;
+      font: 18px/1.45 Georgia, serif;
+      letter-spacing: .01em;
+    }
+    .arveu-footer .footer-brand { font-size: 24px; letter-spacing: .19em; padding-left: .19em }
+    .arveu-footer .footer-country {
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: .24em;
+      padding-left: .24em;
+      text-transform: uppercase;
+    }
+    .arveu-footer .footer-country::after {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 1px;
+      margin: 17px auto;
+      background: #ffffff52;
+    }
+    .arveu-footer .footer-shipping { margin: 0 }
+    .arveu-footer #contacto {
+      width: fit-content;
+      margin: 0 auto;
+      padding-top: 18px;
+      font: 16px/1.55 Georgia, serif;
+      letter-spacing: .01em;
+      color: #ddd;
+    }
+    .arveu-footer #contacto span { white-space: nowrap; letter-spacing: .055em; color: white }
+    .arveu-footer #contacto:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px }
+    @media (max-width: 700px) {
+      .arveu-footer .footer-brand { font-size: 19px; letter-spacing: .14em; padding-left: .14em }
+      .arveu-footer .footer-shipping { font-size: 17px }
+      .arveu-footer #contacto { font-size: 15px }
+    }
+  </style>
+  <link rel="stylesheet" href="portada.css">
+  <script defer src="inicio/vendor/gsap.min.js"></script>
+  <script defer src="inicio/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="portada.js"></script>
+</head>
+<body>
+<!-- Nitidez de las fotos al reducirlas en pantalla -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <filter id="velmont-nitidez" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.85" edgeMode="duplicate" result="suave"/>
+      <feComposite in="SourceGraphic" in2="suave" operator="arithmetic" k2="1.36" k3="-0.36"/>
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <a href="#" class="logo">ARVEU</a>
+  <nav><a href="#catalogo">Colección</a><button id="arabe">Árabes</button><button id="designer">De diseñador</button></nav>
+  <div class="acciones">
+    <a id="preguntar" target="_blank" rel="noopener noreferrer" aria-label="Consultas por WhatsApp al +51 910 624 805">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M3 21l1.4-5a9.5 9.5 0 1 1 3.7 3.7z"/><path fill="currentColor" stroke="none" d="M8 6.6c-.9.2-1.6 1.6-1.3 3.1.6 3.5 5 7.6 8.7 7.6 1.4 0 2.4-1.3 2.4-2.4 0-.3-2.9-1.8-3.2-1.6l-1.3 1.4a8.7 8.7 0 0 1-4-3.8l1.1-1.4c.2-.4-1-3-1.3-3z"/>
+      </svg><span>WhatsApp</span>
+    </a>
+    <button id="bag"><svg width="21" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg> Bolsa (<span id="count">0</span>)</button>
+  </div>
+</header>
+<main>
+  <section id="inicio" class="sky" aria-labelledby="sky-title">
+    <div class="sky-scene">
+      <div class="sky-photo">
+        <img src="sky.webp" width="1122" height="1402" fetchpriority="high" alt="Recreación de Odyssey Mandarin Sky de Armaf en una mano">
+        <div class="spray" aria-hidden="true">
+          <canvas width="1440" height="920"></canvas>
+          <i class="segment"></i><i class="caramel"></i><i class="peel"></i><i class="leaf"></i>
+        </div>
+      </div>
+      <div class="sky-copy">
+        <p>Armaf &nbsp; / &nbsp; Odyssey</p>
+        <h1 id="sky-title">Mandarin <em>Sky</em></h1>
+        <a href="?perfume=11#catalogo">Descubrir el perfume <span>↗</span></a>
+        <a class="ver-todos" href="#catalogo">Ver colección ↓</a>
+      </div>
+      <button class="spritz" type="button" hidden><span aria-hidden="true">↻</span> Pulverizar</button>
+    </div>
+  </section>
+  <div class="notice">PERÚ &nbsp; · &nbsp; VISTA PREVIA &nbsp; · &nbsp; PRECIOS REFERENCIALES</div>
+  <section id="catalogo">
+    <div class="row"><div class="coleccion-titulo"><h2>La colección</h2><span id="cantidad" aria-live="polite"></span></div><input id="search" type="search" aria-label="Buscar perfume o marca" placeholder="Buscar perfume o marca"></div>
+    <div class="filters">
+      <select id="type" aria-label="Colección"><option value="">Todas las colecciones</option><option>Árabes</option><option>De diseñador</option></select>
+      <select id="gender" aria-label="Género"><option value="">Género</option><option>Hombre</option><option>Mujer</option><option>Unisex</option></select>
+      <select id="ocasion" aria-label="Cuándo usarlo"><option value="">Toda ocasión</option><option>Noche</option><option>Fiestas</option><option>Verano y calor</option><option>Día a día</option><option>Citas</option><option>Clima fresco</option><option>Clima templado</option><option>Aire libre</option></select>
+      <select id="sort" aria-label="Ordenar"><option value="0">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select>
+    </div>
+    <div id="grid"></div>
+  </section>
+</main>
+<footer class="arveu-footer">
+  <div class="footer-brand">ARVEU</div>
+  <div class="footer-country">Perú</div>
+  <p class="footer-shipping"><br>Envíos por Shalom</p>
+  <a id="contacto" target="_blank" rel="noopener noreferrer">Consultas y pedidos por WhatsApp<br><span>+51 910 624 805</span></a>
+</footer>
+<dialog id="drawer">
+  <div class="row"><h2>Tu bolsa</h2><button aria-label="Cerrar" onclick="this.closest('dialog').close()">✕</button></div>
+  <div id="items"></div>
+  <p id="total"></p>
+  <p id="note"></p>
+  <button class="primary" id="send">Pedir por WhatsApp ↗</button>
+</dialog>
+<dialog id="vista" aria-labelledby="titulo">
+  <div id="recorrido" tabindex="0" aria-label="Desliza para descubrir la fragancia">
+    <div class="escena">
+      <div id="detalle"></div>
+      <div id="panel">
+        <small id="firma"></small><h2 id="titulo"></h2>
+        <div id="fichas"></div>
+      </div>
+    </div>
+  </div>
+  <button id="cerrar" aria-label="Cerrar">✕</button>
+  <div class="pie">
+  <button id="paso" type="button">Desliza ↓</button>
+  <div class="barra" aria-hidden="true"><i id="avance"></i></div>
+  <a id="consulta" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  <button id="agregar" class="primary"></button></div>
+</dialog>
+</body></html>

@@ -1,0 +1,42 @@
+/* El tamaño de cada pieza depende del ancho del área de exposición. */
+article .art,article .art:hover,#modelo{
+  position:relative;display:block;width:100%;height:auto;aspect-ratio:1;
+  container-type:inline-size;padding:0;border:0;color:#111;
+  background:radial-gradient(ellipse at 48% 32%,#fff,#efefed 58%,#dadad8);
+}
+.art::before,#modelo::before{
+  content:"";position:absolute;inset:84% 16% 6%;
+  background:radial-gradient(ellipse,#0006,transparent 68%);filter:blur(3px);
+}
+.zoom,.ver{position:absolute;bottom:12px;font:12px Arial}
+.zoom{right:12px;font-size:17px;bottom:9px}
+.ver{left:12px}
+.objeto,.pieza,.pieza i,.etiqueta,.reverso{position:absolute;display:block}
+.objeto,.pieza{transform-style:preserve-3d}
+.objeto{
+  inset:0;transform:scale(var(--escala,1)) rotateY(var(--giro,0deg));
+  --base:#101010;--reflejo:#555;--letra:white;
+}
+.tono2,.tono6{--base:#b7b7b5;--reflejo:white;--letra:#161616}
+.tono0,.tono7{--base:#353535;--reflejo:#989898}
+.tono4{--base:#191919;--reflejo:#686868}
+.pieza{left:50%;width:0}
+.vidrio{top:30%;height:58%}
+.cuello{top:22%;height:8%;--base:#333;--reflejo:white}
+.tapa{top:10%;height:15%;--base:#070707;--reflejo:#444}
+.tono2 .tapa,.tono7 .tapa,.tono4 .tapa{--base:#888;--reflejo:#fff}
+.pieza i{
+  height:100%;backface-visibility:hidden;
+  background:linear-gradient(#fff6,transparent 4%,#0002 9%,transparent 29%,#0001 87%,#fff4 94%,#0008 98%,#fff6),
+    color-mix(in srgb,var(--reflejo) calc(var(--b)*100%),var(--base));
+}
+.tapa i{border-bottom:1cqw double #ffffff60}
+.tono0 .vidrio i,.tono7 .vidrio i{border-left:1px solid #ffffff26}
+.etiqueta,.reverso{
+  inset:44% 32% auto;backface-visibility:hidden;transform:translateZ(var(--fondo));
+  color:var(--letra);font:3cqw Georgia;text-align:center;text-transform:uppercase;letter-spacing:.18cqw;
+}
+.etiqueta b,.etiqueta em{display:block;font-weight:400}
+.etiqueta b{font:7cqw Georgia;margin-bottom:3cqw}
+.etiqueta em{font-size:3.3cqw;text-transform:none;margin-top:2cqw;letter-spacing:0}
+.reverso{top:55%;transform:rotateY(180deg) translateZ(var(--fondo));font-size:2.4cqw}
