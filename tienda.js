@@ -14,7 +14,7 @@ const productos = [
   , // ID 8 retirado. Mantener los demás identificadores de la bolsa.
   ["Lattafa","Khamrah Dukhan",139.90,"Unisex","Árabes",100],
   ["Rasasi","Hawas Ice",149.90,"Hombre","Árabes",null],
-  ["Armaf","Odyssey Mandarin Sky",139.90,"Hombre","Árabes","60 o 100"],
+  ["Armaf","Odyssey Mandarin Sky",139.90,"Hombre","Árabes","100"],
   ["Zakat","Turbo Energy",null,"Hombre","Árabes",100],
 ].map(([marca,nombre,precio,genero,tipo,ml],id)=>({id,marca,nombre,precio,genero,tipo,ml}));
 

@@ -1,5 +1,5 @@
 // Añadir rutas de fotografías adicionales en orden de giro, sin duplicar la portada.
-const tomas={12:["turbo-energy.webp","turbo-energy-pista.webp"],0:["foto8.webp","foto3.webp","foto9.webp"],2:["foto10.webp","foto11.webp","foto7.webp"],7:["foto6.webp","foto12.webp"],1:["afnan-9pm-caja.webp","afnan-9pm-mano.webp"],9:["foto4.webp","foto0.webp"],10:["hawas-mar.webp","hawas-caja.webp"],11:["mandarin-100.webp","mandarin-sol.webp","mandarin-60.webp"]};
+const tomas={12:["turbo-energy.webp","turbo-energy-pista.webp"],0:["foto8.webp","foto3.webp","foto9.webp"],2:["foto10.webp","foto11.webp","foto7.webp"],7:["foto6.webp","foto12.webp"],1:["afnan-9pm-caja.webp","afnan-9pm-mano.webp"],9:["foto4.webp","foto0.webp"],10:["hawas-mar.webp","hawas-caja.webp"],11:["mandarin-100.webp","mandarin-sol.webp"]};
 let seguirGiro=()=>{};
 function montarVisor(p){
   const root=$("detalle");
@@ -33,7 +33,7 @@ function montarVisor(p){
     if(foto){
       const n=((Math.round(v*serie.length)%serie.length)+serie.length)%serie.length;
       if(img.getAttribute("src")!==serie[n])img.src=serie[n];
-      $("grados").textContent="Foto "+(n+1)+" de "+serie.length+(p.id===11&&[1,3].includes(n)?(n===1?" · 100 ml":" · 60 ml"):"");
+      $("grados").textContent="Foto "+(n+1)+" de "+serie.length+(p.id===11&&n===1?" · 100 ml":"");
     }else{
       root.style.setProperty("--giro",v*360+"deg");
       $("grados").textContent="Modelo aproximado · "+((Math.round(v*360)%360+360)%360)+"°";
